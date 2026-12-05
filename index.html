@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Compare sample prices for everyday products in one place."
+    />
+    <title>Shoppie — compare before you buy</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Shoppie home">
+        <span class="brand-mark" aria-hidden="true">s</span>
+        <span>shoppie</span>
+      </a>
+      <a class="header-link" href="#how-it-works">How it works</a>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <p class="eyebrow"><span aria-hidden="true">✳</span> A little less tab-juggling</p>
+        <h1 id="hero-title">Good finds.<br /><span>Better prices.</span></h1>
+        <p class="hero-copy">
+          Paste a product link and follow along as Shoppie looks for that
+          product in a tiny, local sample index.
+        </p>
+
+        <form class="search-panel" id="search-form">
+          <label class="sr-only" for="product-url">Enter a product URL</label>
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input
+            id="product-url"
+            name="url"
+            type="url"
+            value="https://store.example/products/wireless-noise-cancelling-headphones"
+            placeholder="https://store.example/products/product-name"
+            autocomplete="off"
+            required
+          />
+          <button type="submit">Search sample index <span aria-hidden="true">→</span></button>
+        </form>
+        <p class="demo-note">
+          <span aria-hidden="true">ⓘ</span> Simulation only — reads words in the URL, not the web page.
+        </p>
+
+        <section class="process-panel" aria-labelledby="process-title">
+          <p class="eyebrow" id="process-title">What happens behind the scenes</p>
+          <ol class="process-list" aria-live="polite">
+            <li>
+              <span class="process-number">01</span>
+              <div>
+                <h3>Read the URL</h3>
+                <p id="process-url">Submit the example URL to see its product words.</p>
+              </div>
+            </li>
+            <li>
+              <span class="process-number">02</span>
+              <div>
+                <h3>Search the index</h3>
+                <p id="process-index">Compare those words with our small sample catalog.</p>
+              </div>
+            </li>
+            <li>
+              <span class="process-number">03</span>
+              <div>
+                <h3>Show matches</h3>
+                <p id="process-matches">Display example store offers, prices, and ratings.</p>
+              </div>
+            </li>
+          </ol>
+        </section>
+      </section>
+
+      <section class="results-section" id="results" aria-labelledby="results-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">The shortlist</p>
+            <h2 id="results-title">Matches in the sample index</h2>
+          </div>
+          <label class="sort-control">
+            <span>Sort by</span>
+            <select id="sort-order" aria-label="Sort products">
+              <option value="price">Lowest price</option>
+              <option value="rating">Top rated</option>
+            </select>
+          </label>
+        </div>
+        <p class="results-count" id="results-count" aria-live="polite"></p>
+        <div class="product-grid" id="product-grid"></div>
+      </section>
+
+      <section class="how-section" id="how-it-works" aria-labelledby="how-title">
+        <p class="eyebrow">Simple as that</p>
+        <h2 id="how-title">Your next good find, in three steps.</h2>
+        <div class="steps">
+          <article class="step">
+            <span class="step-number">01</span>
+            <h3>Read a URL</h3>
+            <p>This demo takes product words from the link. It does not open the page.</p>
+          </article>
+          <article class="step">
+            <span class="step-number">02</span>
+            <h3>Search an index</h3>
+            <p>Real search engines look up pages they have found and indexed earlier.</p>
+          </article>
+          <article class="step">
+            <span class="step-number">03</span>
+            <h3>Compare listings</h3>
+            <p>Here, matching sample listings show fictional prices and ratings.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand brand-small" href="#" aria-label="Shoppie home">
+        <span class="brand-mark" aria-hidden="true">s</span>
+        <span>shoppie</span>
+      </a>
+      <p>A learning project. Prices shown are for demonstration only.</p>
+    </footer>
+  </body>
+</html>

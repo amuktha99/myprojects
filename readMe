@@ -1,1 +1,14 @@
 Just the start of my vibecoding
+
+Shoppie is a beginner-friendly product search prototype. It uses a small,
+hard-coded sample index and fictional prices in Indian rupees. It does not
+crawl websites or fetch live store listings.
+
+To try it, open `index.html` in a web browser and submit the example product URL.
+The app reads words from the URL path, matches them against the local sample
+index, and shows matching offers with sample prices and ratings. Try changing
+the product words at the end of the URL to see how the lookup changes.
+
+Real search engines usually crawl and index web pages before a person searches.
+This prototype only demonstrates the URL-to-index-to-results flow; it does not
+visit or read the submitted web page.
