@@ -161,6 +161,22 @@
       font-style: italic;
     }
 
+    .empty-state {
+      padding: 44px 28px;
+      border: 1px dashed var(--line);
+      border-radius: 4px;
+      background: rgba(255, 253, 248, 0.68);
+      text-align: center;
+    }
+
+    .empty-state p {
+      margin: 0;
+      color: var(--muted);
+      font-family: Georgia, serif;
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
     .review {
       display: grid;
       grid-template-columns: minmax(260px, 0.9fr) minmax(0, 1.1fr);
@@ -317,26 +333,12 @@
   <main>
     <section class="shell" aria-labelledby="places-heading">
       <div class="section-heading">
-        <h2 id="places-heading">Notes from a corner cafe</h2>
-        <p>A little appreciation for the places that make us feel at home.</p>
+        <h2 id="places-heading">Places and reviews</h2>
+        <p>A place for future cafe notes and recommendations.</p>
       </div>
-
-      <article class="review">
-        <div class="review-image">
-          <img src="20260926_144313.jpg" alt="A cup of coffee beside a bouquet of roses" />
-        </div>
-        <div class="review-copy">
-          <p class="meta">Cafe notes · December 10 · 6 min read</p>
-          <h2>A seat worth keeping.</h2>
-          <p>Some cafe visits stay with you for the little things: a comfortable seat, the low hum of conversation, and a cup you do not need to rush.</p>
-          <p>This is a small collection of the places and moments that make a coffee break feel special. I’ll add the cafe names and details as I visit and discover new favorites.</p>
-        </div>
-      </article>
-
-      <aside class="note">
-        <h2>What makes a place memorable?</h2>
-        <p>For me, it is the whole pause: a cup that tastes good, a welcoming corner, and enough time to enjoy both. This journal is where I’ll keep the places I’d happily return to.</p>
-      </aside>
+      <div class="empty-state">
+        <p>New cafe reviews will be added here.</p>
+      </div>
     </section>
   </main>
 
