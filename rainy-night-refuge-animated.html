@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>Rainy Night Refuge — Animated Wallpaper</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+        background: #111827;
+      }
+
+      .scene {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+
+      .scene img {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .rain {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+
+      .effects {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+
+      .warm-glow {
+        animation: warm-light 7s ease-in-out infinite;
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+
+      .ripple {
+        animation: ripple 5s ease-out infinite;
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+
+      @keyframes warm-light {
+        0%, 100% {
+          opacity: 0.62;
+        }
+        50% {
+          opacity: 1;
+        }
+      }
+
+      @keyframes ripple {
+        0% {
+          opacity: 0;
+          transform: scale(0.65);
+        }
+        18% {
+          opacity: 0.28;
+        }
+        100% {
+          opacity: 0;
+          transform: scale(1.7);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .warm-glow,
+        .ripple {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="scene" aria-label="Animated rainy-night wallpaper">
+      <img src="rainy-night-refuge-in-anime-town-backiee-4K.jpg" alt="" />
+      <canvas class="rain" aria-hidden="true"></canvas>
+      <svg
+        class="effects"
+        viewBox="0 0 1920 1080"
+        preserveAspectRatio="xMidYMid slice"
+        aria-hidden="true"
+      >
+        <defs>
+          <radialGradient id="lantern-glow">
+            <stop stop-color="#ffd997" stop-opacity=".27" />
+            <stop offset="1" stop-color="#ffc875" stop-opacity="0" />
+          </radialGradient>
+          <radialGradient id="window-glow">
+            <stop stop-color="#ffd28a" stop-opacity=".1" />
+            <stop offset="1" stop-color="#ffc875" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <ellipse class="warm-glow" cx="785" cy="360" rx="260" ry="180" fill="url(#window-glow)" />
+        <circle class="warm-glow" cx="500" cy="135" r="95" fill="url(#lantern-glow)" />
+        <circle class="warm-glow" cx="1448" cy="208" r="105" fill="url(#lantern-glow)" style="animation-delay: -2.5s" />
+        <g fill="none" stroke="#d7e8ee" stroke-width="2">
+          <ellipse class="ripple" cx="285" cy="950" rx="17" ry="5" style="animation-delay: -1s" />
+          <ellipse class="ripple" cx="575" cy="1008" rx="22" ry="6" style="animation-delay: -3.2s" />
+          <ellipse class="ripple" cx="1268" cy="986" rx="18" ry="5" style="animation-delay: -2s" />
+          <ellipse class="ripple" cx="1690" cy="890" rx="20" ry="6" style="animation-delay: -.4s" />
+        </g>
+      </svg>
+    </main>
+    <script>
+      const canvas = document.querySelector(".rain");
+      const context = canvas.getContext("2d");
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      let drops = [];
+      let width = 0;
+      let height = 0;
+      let previousTime = 0;
+
+      function createDrop(startInScene = false) {
+        const size = 0.55 + Math.random() * 5.0;
+        return {
+          x: Math.random() * width,
+          y: startInScene ? Math.random() * height : -Math.random() * height,
+          speed: 150 + Math.random() * 300,
+          drift: -9 + Math.random() * 18,
+          width: size * 0.55,
+          height: size * (1.2 + Math.random() * 1.4),
+          opacity: 0.08 + Math.random() * 0.08,
+        };
+      }
+
+      function resizeCanvas() {
+        const bounds = canvas.getBoundingClientRect();
+        const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
+        width = bounds.width;
+        height = bounds.height;
+        canvas.width = Math.round(width * pixelRatio);
+        canvas.height = Math.round(height * pixelRatio);
+        context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+
+        const count = Math.max(50, Math.min(180, Math.round((width * height) / 14000)));
+        drops = Array.from({ length: count }, () => createDrop(true));
+      }
+
+      function animateRain(time) {
+        const delta = Math.min((time - previousTime) / 1000, 0.04);
+        previousTime = time;
+        context.clearRect(0, 0, width, height);
+
+        for (const drop of drops) {
+          drop.x += drop.drift * delta;
+          drop.y += drop.speed * delta;
+
+          if (drop.y > height + 4 || drop.x < -4 || drop.x > width + 4) {
+            Object.assign(drop, createDrop());
+          }
+
+          context.fillStyle = `rgba(220, 235, 248, ${drop.opacity})`;
+          context.beginPath();
+          context.ellipse(drop.x, drop.y, drop.width, drop.height, -0.12, 0, Math.PI * 2);
+          context.fill();
+        }
+
+        requestAnimationFrame(animateRain);
+      }
+
+      if (!reducedMotion.matches) {
+        resizeCanvas();
+        window.addEventListener("resize", resizeCanvas);
+        requestAnimationFrame(animateRain);
+      }
+    </script>
+  </body>
+</html>
