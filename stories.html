@@ -179,7 +179,7 @@
     .story {
       display: grid;
       grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1.2fr);
-      min-height: 280px;
+      min-height: 260px;
       overflow: hidden;
       border: 1px solid var(--line);
       border-radius: 4px;
@@ -187,7 +187,7 @@
     }
 
     .story-image {
-      min-height: 280px;
+      min-height: 260px;
       background: #b89b7d;
     }
 
@@ -195,13 +195,16 @@
       display: block;
       width: 100%;
       height: 100%;
-      min-height: 280px;
+      min-height: 260px;
       object-fit: cover;
     }
 
     .story-content {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
       align-self: center;
-      padding: 32px clamp(24px, 5vw, 54px);
+      padding: 26px;
     }
 
     .story-meta {
@@ -216,7 +219,7 @@
     .story h2 {
       margin-bottom: 12px;
       font-family: Georgia, serif;
-      font-size: clamp(28px, 4vw, 38px);
+      font-size: 30px;
       font-weight: 400;
       letter-spacing: -0.03em;
       line-height: 1.08;
@@ -231,7 +234,8 @@
 
     .story-link {
       display: inline-flex;
-      margin-top: 18px;
+      margin-top: auto;
+      padding-top: 18px;
       color: var(--coffee);
       font-size: 12px;
       font-weight: 800;
@@ -282,14 +286,21 @@
         gap: 8px;
       }
 
+      .story-list {
+        grid-template-columns: 1fr;
+      }
+
       .story {
         grid-template-columns: 1fr;
       }
 
-      .story-image,
+      .story-image {
+        height: 240px;
+        min-height: 240px;
+      }
+
       .story-image img {
-        min-height: 230px;
-        max-height: 300px;
+        min-height: 240px;
       }
 
       .story-content {
@@ -322,9 +333,9 @@
 
   <section class="hero">
     <div class="hero-content shell">
-      <p class="eyebrow">Notes for slow mornings</p>
+      <p class="eyebrow">An archive of every cup</p>
       <h1>Stories from the corner.</h1>
-      <p class="hero-copy">Little rituals, better brews, and the cafes that make us want to stay awhile.</p>
+      <p class="hero-copy"></p>
     </div>
   </section>
 
@@ -336,40 +347,20 @@
       </div>
 
       <div class="story-list">
-        <article class="story" id="story-sunday">
+        <article class="story">
           <div class="story-image">
-            <img src="coffe.jpg" alt="A warm cup of coffee on a wooden table" />
+            <a href="a-love-story.html" aria-label="Read A Love Story">
+              <img src="coffe.jpg" alt="A warm cup of coffee on a wooden table" />
+            </a>
           </div>
           <div class="story-content">
-            <p class="story-meta">Rituals · December 24 · 5 min read</p>
-            <h2>The Sunday Pour</h2>
-            <p>Sunday mornings ask for a gentler pace. I take a moment to choose the beans, warm the cup, and let the first pour bloom before the day begins. It is a small ritual, but it makes an ordinary morning feel like my own.</p>
+            <p class="story-meta">A Love Story · February 2, 2022 · 4 min read</p>
+            <h2><a href="a-love-story.html">A Love Story</a></h2>
+            <p>A frustrating day, a missed bus, and a cozy cafe turn an ordinary evening into a little moment of magic.</p>
+            <a class="story-link" href="a-love-story.html">Read story →</a>
           </div>
         </article>
 
-        <article class="story" id="story-brew">
-          <div class="story-image">
-            <img src="coffe.jpg" alt="Coffee ready to enjoy at home" />
-          </div>
-          <div class="story-content">
-            <p class="story-meta">Brewing · December 18 · 4 min read</p>
-            <h2>A Better Morning Brew</h2>
-            <p>A good cup is often about small details. Freshly ground beans, water that is not quite boiling, and a little patience can bring out a rounder, sweeter flavor. Try changing one thing at a time and see what makes your morning cup feel just right.</p>
-            <a class="story-link" href="brewing.html">More brewing notes →</a>
-          </div>
-        </article>
-
-        <article class="story" id="story-cafe">
-          <div class="story-image">
-            <img src="20260926_144313.jpg" alt="A cup of coffee beside a bouquet of roses" />
-          </div>
-          <div class="story-content">
-            <p class="story-meta">Places · December 10 · 6 min read</p>
-            <h2>Notes from a Corner Cafe</h2>
-            <p>Some cafe visits stay with you for the little things: a comfortable seat, the low hum of conversation, and a cup you do not need to rush. This is a small collection of the places and moments that make a coffee break feel special.</p>
-            <a class="story-link" href="places-reviews.html">Places and reviews →</a>
-          </div>
-        </article>
       </div>
     </section>
   </main>

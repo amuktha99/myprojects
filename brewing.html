@@ -162,6 +162,22 @@
       font-style: italic;
     }
 
+    .empty-state {
+      padding: 44px 28px;
+      border: 1px dashed var(--line);
+      border-radius: 4px;
+      background: rgba(255, 253, 248, 0.68);
+      text-align: center;
+    }
+
+    .empty-state p {
+      margin: 0;
+      color: var(--muted);
+      font-family: Georgia, serif;
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
     .feature {
       display: grid;
       grid-template-columns: minmax(260px, 0.9fr) minmax(0, 1.1fr);
@@ -335,38 +351,11 @@
   <main>
     <section class="shell" aria-labelledby="brew-heading">
       <div class="section-heading">
-        <h2 id="brew-heading">A better morning brew</h2>
-        <p>A few thoughtful details can change the whole cup.</p>
+        <h2 id="brew-heading">Brewing notes</h2>
+        <p>A place for future brewing stories and discoveries.</p>
       </div>
-
-      <article class="feature">
-        <div class="feature-image">
-          <img src="coffe.jpg" alt="A warm cup of coffee ready to enjoy" />
-        </div>
-        <div class="feature-copy">
-          <p class="meta">Brewing notes · December 18 · 4 min read</p>
-          <h2>The little things make a lovely cup.</h2>
-          <p>A good cup is often about small details. Freshly ground beans, water that is not quite boiling, and a little patience can bring out a rounder, sweeter flavor.</p>
-          <p>Try changing one thing at a time and see what makes your morning cup feel just right. There is no perfect routine to follow—just the one you enjoy coming back to.</p>
-        </div>
-      </article>
-
-      <div class="tips" aria-label="Everyday brewing reminders">
-        <article class="tip">
-          <span>01</span>
-          <h3>Start fresh</h3>
-          <p>Grind just before brewing when you can, and keep beans sealed between cups.</p>
-        </article>
-        <article class="tip">
-          <span>02</span>
-          <h3>Give it a moment</h3>
-          <p>Let boiled water rest briefly before pouring over your grounds.</p>
-        </article>
-        <article class="tip">
-          <span>03</span>
-          <h3>Make it yours</h3>
-          <p>Adjust the strength and pace until your daily cup tastes the way you like it.</p>
-        </article>
+      <div class="empty-state">
+        <p>New brewing posts are on the way.</p>
       </div>
     </section>
   </main>
