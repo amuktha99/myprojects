@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f3eee4" />
+  <title>My Coffee Corner</title>
+  <style>
+    :root {
+      --ink: #2c211b;
+      --muted: #776b61;
+      --cream: #f6f1e7;
+      --paper: #fffdf8;
+      --coffee: #6f3f2a;
+      --coffee-dark: #3f2418;
+      --sage: #9d9b78;
+      --line: rgba(63, 36, 24, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.75), transparent 22rem),
+        var(--cream);
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    @font-face {
+      font-family: "RusticRoadway";
+      src: url("RusticRoadway.otf") format("opentype");
+    }
+
+    @font-face {
+      font-family: "Palisade";
+      src: url("Palisade.otf") format("opentype");
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .shell {
+      width: min(1180px, calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    .topbar {
+      position: absolute;
+      z-index: 10;
+      top: 0;
+      width: 100%;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+      color: #fff;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 82px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-family: "RusticRoadway", Georgia, serif;
+      font-size: 20px;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      border-radius: 50%;
+      font-size: 19px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .nav-links a {
+      padding-block: 8px;
+      border-bottom: 1px solid transparent;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      border-bottom-color: currentColor;
+    }
+
+    .menu-button {
+      display: none;
+      border: 0;
+      color: #fff;
+      background: transparent;
+      font-size: 24px;
+    }
+
+    .hero {
+      position: relative;
+      display: grid;
+      min-height: 560px;
+      align-items: end;
+      overflow: hidden;
+      color: #fff;
+      background:
+        linear-gradient(90deg, rgba(32, 18, 12, 0.82) 0%, rgba(32, 18, 12, 0.4) 52%, rgba(32, 18, 12, 0.08) 100%),
+        url("20260926_144313.jpg") 64% 52% / cover no-repeat;
+    }
+
+    .hero::after {
+      position: absolute;
+      right: 5%;
+      bottom: -95px;
+      width: 240px;
+      height: 240px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 50%;
+      content: "";
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 680px;
+      padding-bottom: 74px;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 18px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.19em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 38px;
+      height: 1px;
+      background: currentColor;
+      content: "";
+    }
+
+    .hero h1 {
+      max-width: 650px;
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(48px, 7vw, 88px);
+      font-weight: 400;
+      line-height: 0.94;
+      letter-spacing: -0.045em;
+    }
+
+    .hero-copy {
+      max-width: 530px;
+      margin: 24px 0 28px;
+      color: rgba(255, 255, 255, 0.84);
+      font-family: Georgia, serif;
+      font-size: 19px;
+      line-height: 1.55;
+    }
+
+    .read-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 18px;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .read-button span {
+      font-size: 18px;
+      transition: transform 180ms ease;
+    }
+
+    .read-button:hover span {
+      transform: translateX(4px);
+    }
+
+    main {
+      padding: 92px 0 110px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      margin-bottom: 30px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-family: Georgia, serif;
+      font-size: clamp(38px, 5vw, 58px);
+      font-weight: 400;
+      letter-spacing: -0.035em;
+    }
+
+    .section-heading p {
+      margin: 0 0 8px;
+      color: var(--muted);
+      font-family: Georgia, serif;
+      font-style: italic;
+    }
+
+    .posts-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 24px;
+    }
+
+    .post-card {
+      grid-column: span 4;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: var(--paper);
+      transition: transform 220ms ease, box-shadow 220ms ease;
+    }
+
+    .post-card.featured {
+      grid-column: span 8;
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+    }
+
+    .post-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 40px rgba(63, 36, 24, 0.11);
+    }
+
+    .post-image {
+      position: relative;
+      min-height: 250px;
+      overflow: hidden;
+      background: #b89b7d;
+    }
+
+    .post-card.featured .post-image {
+      min-height: 430px;
+    }
+
+    .post-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 600ms ease;
+    }
+
+    .post-card:hover .post-image img {
+      transform: scale(1.025);
+    }
+
+    .post-card:nth-child(3) .post-image {
+      background:
+        linear-gradient(rgba(77, 45, 29, 0.12), rgba(77, 45, 29, 0.12)),
+        url("coffe.jpg") 20% 70% / cover;
+    }
+
+    .post-card:nth-child(3) .post-image img {
+      opacity: 0;
+    }
+
+    .category {
+      position: absolute;
+      left: 18px;
+      bottom: 18px;
+      padding: 8px 11px;
+      border-radius: 2px;
+      color: #fff;
+      background: var(--coffee-dark);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .post-body {
+      display: flex;
+      min-height: 210px;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px;
+    }
+
+    .post-card.featured .post-body {
+      justify-content: center;
+      min-height: 430px;
+      padding: 42px;
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .post-body h3 {
+      margin: 12px 0 10px;
+      font-family: Georgia, serif;
+      font-size: 27px;
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+    }
+
+    .post-card.featured h3 {
+      font-size: clamp(34px, 4vw, 48px);
+    }
+
+    .post-body p {
+      margin: 0;
+      color: var(--muted);
+      font-family: Georgia, serif;
+      line-height: 1.55;
+    }
+
+    .post-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 18px;
+      color: var(--coffee);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .newsletter {
+      display: grid;
+      grid-template-columns: 1fr 0.75fr;
+      gap: 50px;
+      align-items: center;
+      margin-top: 84px;
+      padding: 54px 58px;
+      border-radius: 4px;
+      color: #fff;
+      background:
+        linear-gradient(100deg, rgba(63, 36, 24, 0.96), rgba(111, 63, 42, 0.88)),
+        url("coffe.jpg") center / cover;
+    }
+
+    .newsletter h2 {
+      margin: 8px 0 10px;
+      font-family: Georgia, serif;
+      font-size: 42px;
+      font-weight: 400;
+      letter-spacing: -0.03em;
+    }
+
+    .newsletter p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.74);
+      font-family: Georgia, serif;
+    }
+
+    .subscribe-form {
+      display: flex;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.55);
+    }
+
+    .subscribe-form input {
+      width: 100%;
+      border: 0;
+      outline: 0;
+      color: #fff;
+      background: transparent;
+      padding: 15px 4px;
+      font: inherit;
+    }
+
+    .subscribe-form input::placeholder {
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    .subscribe-form button {
+      border: 0;
+      color: #fff;
+      background: transparent;
+      cursor: pointer;
+      font-size: 20px;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    footer .shell {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    @media (max-width: 900px) {
+      .nav-links {
+        display: none;
+      }
+
+      .menu-button {
+        display: block;
+      }
+
+      .post-card,
+      .post-card.featured {
+        grid-column: span 6;
+        display: block;
+      }
+
+      .post-card.featured .post-image,
+      .post-card.featured .post-body {
+        min-height: 330px;
+      }
+
+      .post-card.featured .post-body {
+        padding: 32px;
+      }
+
+      .newsletter {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .shell {
+        width: min(100% - 28px, 1180px);
+      }
+
+      .topbar {
+        position: absolute;
+      }
+
+      .nav {
+        min-height: 68px;
+      }
+
+      .brand {
+        font-size: 17px;
+      }
+
+      .hero {
+        min-height: 520px;
+      }
+
+      .hero-content {
+        padding-bottom: 48px;
+      }
+
+      .hero h1 {
+        font-size: 52px;
+      }
+
+      main {
+        padding-top: 64px;
+      }
+
+      .section-heading {
+        align-items: start;
+        flex-direction: column;
+      }
+
+      .section-heading p {
+        margin-top: 8px;
+      }
+
+      .post-card,
+      .post-card.featured {
+        grid-column: 1 / -1;
+      }
+
+      .post-card.featured .post-image,
+      .post-card.featured .post-body,
+      .post-image {
+        min-height: 280px;
+      }
+
+      .post-card.featured .post-body {
+        padding: 28px;
+      }
+
+      .newsletter {
+        margin-top: 58px;
+        padding: 38px 24px;
+      }
+
+      .newsletter h2 {
+        font-size: 34px;
+      }
+
+      footer .shell {
+        gap: 10px;
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .post-card,
+      .post-image img,
+      .read-button span {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav shell" aria-label="Main navigation">
+      <a class="brand" href="#" aria-label="My Coffee Corner home">
+        <span class="brand-mark" aria-hidden="true">☕</span>
+        <span>My Coffee Corner</span>
+      </a>
+      <div class="nav-links">
+        <a href="#stories">Stories</a>
+        <a href="#brewing">Brewing</a>
+        <a href="#journal">Journal</a>
+        <a href="#subscribe">Subscribe</a>
+      </div>
+      <button class="menu-button" type="button" aria-label="Open menu">☰</button>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content shell">
+      <p class="eyebrow">Slow mornings &amp; warm cups</p>
+      <h1>A little pause for every cup.</h1>
+      <p class="hero-copy">Notes on good coffee, quiet rituals, and the places that make an ordinary morning memorable.</p>
+      <a class="read-button" href="#stories">Read the journal <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <main id="stories">
+    <section class="shell">
+      <div class="section-heading">
+        <h2>From the journal</h2>
+        <p>Fresh stories from my table</p>
+      </div>
+
+      <div class="posts-grid">
+        <article class="post-card featured">
+          <a class="post-image" href="#" aria-label="Read The Sunday Pour">
+            <img src="coffe.jpg" alt="A warm cup of coffee on a wooden table" />
+            <span class="category">Rituals</span>
+          </a>
+          <div class="post-body">
+            <div>
+              <span class="meta">December 24 · 5 min read</span>
+              <h3><a href="#">The Sunday Pour</a></h3>
+              <p>On slowing down, choosing beans with intention, and making room for a second cup.</p>
+              <a class="post-link" href="#">Read story <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="post-card">
+          <a class="post-image" href="#" aria-label="Read A Better Morning Brew">
+            <img src="coffe.jpg" alt="Coffee served in a cozy setting" />
+            <span class="category">Stories</span>
+          </a>
+          <div class="post-body">
+            <div>
+              <span class="meta">December 18 · 4 min read</span>
+              <h3><a href="#">A Better Morning Brew</a></h3>
+              <p>Three small adjustments that bring more sweetness to every daily cup.</p>
+              <a class="post-link" href="#">Read story <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="post-card" id="brewing">
+          <a class="post-image" href="#" aria-label="Read Notes from a Corner Cafe">
+            <img src="" alt="" />
+            <span class="category">Places</span>
+          </a>
+          <div class="post-body">
+            <div>
+              <span class="meta">December 10 · 6 min read</span>
+              <h3><a href="#">Notes from a Corner Cafe</a></h3>
+              <p>The creak of a chair, the familiar counter, and a seat worth keeping.</p>
+              <a class="post-link" href="#">Read story <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <section class="newsletter" id="subscribe" aria-labelledby="newsletter-title">
+        <div>
+          <p class="eyebrow">A monthly letter</p>
+          <h2 id="newsletter-title">Keep a little coffee in your inbox.</h2>
+          <p>New stories, brewing notes, and quiet recommendations.</p>
+        </div>
+        <form class="subscribe-form" id="journal">
+          <label for="email" hidden>Email address</label>
+          <input id="email" type="email" placeholder="Your email address" required />
+          <button type="submit" aria-label="Subscribe">→</button>
+        </form>
+      </section>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell">
+      <span>© 2026 My Coffee Corner</span>
+      <span>Curated with care by Amuktha</span>
+    </div>
+  </footer>
+
+  <script>
+    document.querySelector(".subscribe-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const input = event.currentTarget.querySelector("input");
+      if (input.checkValidity()) {
+        event.currentTarget.querySelector("button").textContent = "✓";
+        input.value = "";
+        input.placeholder = "You’re on the list";
+      }
+    });
+  </script>
+</body>
+</html>
