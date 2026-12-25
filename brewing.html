@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f3eee4" />
+  <title>Brewing | My Coffee Corner</title>
+  <style>
+    :root {
+      --ink: #2c211b;
+      --muted: #776b61;
+      --cream: #f6f1e7;
+      --paper: #fffdf8;
+      --coffee: #6f3f2a;
+      --coffee-dark: #3f2418;
+      --line: rgba(63, 36, 24, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--cream);
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    @font-face {
+      font-family: "RusticRoadway";
+      src: url("RusticRoadway.otf") format("opentype");
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .shell {
+      width: min(1180px, calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    .topbar {
+      position: absolute;
+      z-index: 1;
+      top: 0;
+      width: 100%;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+      color: #fff;
+    }
+
+    .nav {
+      display: flex;
+      min-height: 82px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-family: "RusticRoadway", Georgia, serif;
+      font-size: 20px;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      border-radius: 50%;
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 19px;
+    }
+
+    .home-link {
+      padding: 11px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .home-link:hover,
+    .home-link:focus-visible {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .hero {
+      display: grid;
+      min-height: 420px;
+      align-items: end;
+      color: #fff;
+      background:
+        linear-gradient(90deg, rgba(32, 18, 12, 0.82), rgba(32, 18, 12, 0.36)),
+        url("20260926_144313.jpg") 64% 52% / cover no-repeat;
+    }
+
+    .hero-content {
+      padding-top: 120px;
+      padding-bottom: 56px;
+    }
+
+    .eyebrow {
+      margin: 0 0 14px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.19em;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      margin-bottom: 14px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(50px, 8vw, 82px);
+      font-weight: 400;
+      letter-spacing: -0.045em;
+      line-height: 0.98;
+    }
+
+    .hero-copy {
+      max-width: 540px;
+      margin-bottom: 0;
+      color: rgba(255, 255, 255, 0.84);
+      font-family: Georgia, serif;
+      font-size: 18px;
+      line-height: 1.55;
+    }
+
+    main {
+      padding: 70px 0 100px;
+    }
+
+    .section-heading {
+      margin-bottom: 28px;
+    }
+
+    .section-heading h2 {
+      margin-bottom: 8px;
+      font-family: Georgia, serif;
+      font-size: clamp(34px, 5vw, 52px);
+      font-weight: 400;
+      letter-spacing: -0.035em;
+    }
+
+    .section-heading p {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-family: Georgia, serif;
+      font-style: italic;
+    }
+
+    .feature {
+      display: grid;
+      grid-template-columns: minmax(260px, 0.9fr) minmax(0, 1.1fr);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: var(--paper);
+    }
+
+    .feature-image {
+      min-height: 420px;
+    }
+
+    .feature-image img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 420px;
+      object-fit: cover;
+    }
+
+    .feature-copy {
+      align-self: center;
+      padding: clamp(28px, 5vw, 58px);
+    }
+
+    .meta {
+      margin-bottom: 14px;
+      color: var(--coffee);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .feature-copy h2 {
+      margin-bottom: 18px;
+      font-family: Georgia, serif;
+      font-size: clamp(32px, 4vw, 45px);
+      font-weight: 400;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+    }
+
+    .feature-copy p {
+      color: var(--muted);
+      font-family: Georgia, serif;
+      line-height: 1.75;
+    }
+
+    .feature-copy p:last-child {
+      margin-bottom: 0;
+    }
+
+    .tips {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 28px;
+    }
+
+    .tip {
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: rgba(255, 253, 248, 0.68);
+    }
+
+    .tip span {
+      color: var(--coffee);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+    }
+
+    .tip h3 {
+      margin: 10px 0 8px;
+      font-family: Georgia, serif;
+      font-size: 22px;
+      font-weight: 400;
+    }
+
+    .tip p {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-family: Georgia, serif;
+      line-height: 1.6;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 26px 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    footer .shell {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    @media (max-width: 700px) {
+      .shell {
+        width: min(100% - 28px, 1180px);
+      }
+
+      .nav {
+        min-height: 68px;
+      }
+
+      .brand {
+        font-size: 17px;
+      }
+
+      .hero {
+        min-height: 390px;
+      }
+
+      .hero-content {
+        padding-bottom: 40px;
+      }
+
+      main {
+        padding-top: 52px;
+      }
+
+      .feature {
+        grid-template-columns: 1fr;
+      }
+
+      .feature-image,
+      .feature-image img {
+        min-height: 260px;
+        max-height: 340px;
+      }
+
+      .feature-copy {
+        padding: 28px 22px;
+      }
+
+      .tips {
+        grid-template-columns: 1fr;
+      }
+
+      footer .shell {
+        gap: 10px;
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav shell" aria-label="Page navigation">
+      <a class="brand" href="coffee.html" aria-label="My Coffee Corner home">
+        <span class="brand-mark" aria-hidden="true">☕</span>
+        <span>My Coffee Corner</span>
+      </a>
+      <a class="home-link" href="coffee.html">Home</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content shell">
+      <p class="eyebrow">Brewing</p>
+      <h1>Make room for a good cup.</h1>
+      <p class="hero-copy">Simple notes and small rituals for making your everyday coffee feel a little more special.</p>
+    </div>
+  </section>
+
+  <main>
+    <section class="shell" aria-labelledby="brew-heading">
+      <div class="section-heading">
+        <h2 id="brew-heading">A better morning brew</h2>
+        <p>A few thoughtful details can change the whole cup.</p>
+      </div>
+
+      <article class="feature">
+        <div class="feature-image">
+          <img src="coffe.jpg" alt="A warm cup of coffee ready to enjoy" />
+        </div>
+        <div class="feature-copy">
+          <p class="meta">Brewing notes · December 18 · 4 min read</p>
+          <h2>The little things make a lovely cup.</h2>
+          <p>A good cup is often about small details. Freshly ground beans, water that is not quite boiling, and a little patience can bring out a rounder, sweeter flavor.</p>
+          <p>Try changing one thing at a time and see what makes your morning cup feel just right. There is no perfect routine to follow—just the one you enjoy coming back to.</p>
+        </div>
+      </article>
+
+      <div class="tips" aria-label="Everyday brewing reminders">
+        <article class="tip">
+          <span>01</span>
+          <h3>Start fresh</h3>
+          <p>Grind just before brewing when you can, and keep beans sealed between cups.</p>
+        </article>
+        <article class="tip">
+          <span>02</span>
+          <h3>Give it a moment</h3>
+          <p>Let boiled water rest briefly before pouring over your grounds.</p>
+        </article>
+        <article class="tip">
+          <span>03</span>
+          <h3>Make it yours</h3>
+          <p>Adjust the strength and pace until your daily cup tastes the way you like it.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell">
+      <a href="coffee.html">← Back to My Coffee Corner</a>
+      <span>Curated with care by Amuktha</span>
+    </div>
+  </footer>
+</body>
+</html>
